@@ -1,0 +1,54 @@
+# Render Blueprint (free plan). Database: a free Neon Postgres; set DATABASE_URL in the dashboard.
+# Secrets are marked sync: false so they are entered in the Render dashboard, never committed.
+services:
+  - type: web
+    name: paysplit-api
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --ignore-scripts && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: LOG_LEVEL
+        value: info
+      - key: SCHEDULER_ENABLED
+        value: "true"
+      - key: SCHEDULER_INTERVAL_SECONDS
+        value: "30"
+      - key: PUBLIC_BASE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: HASH_PEPPER
+        generateValue: true
+      - key: DATA_ENCRYPTION_KEY
+        sync: false
+      - key: CRON_SECRET
+        generateValue: true
+      - key: HEPAID_SECRET_KEY
+        sync: false
+      - key: HEPAID_WEBHOOK_SECRET
+        sync: false
+      - key: DOJAH_APP_ID
+        sync: false
+      - key: DOJAH_SECRET_KEY
+        sync: false
+      - key: SMTP_HOST
+        value: smtp.zeptomail.com
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        value: emailapikey
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: EMAIL_FROM
+        value: PaySplit <noreply@talentnation.ai>
