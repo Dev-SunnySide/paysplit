@@ -3,17 +3,17 @@
 services:
   - type: web
     name: paysplit-api
-    runtime: node
+    runtime: python
     plan: free
     region: frankfurt
-    buildCommand: npm ci --ignore-scripts && npm run build
-    startCommand: npm start
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:create_app_from_env --factory --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*'
     healthCheckPath: /health
     envVars:
-      - key: NODE_ENV
+      - key: PYTHON_VERSION
+        value: "3.14.6"
+      - key: APP_ENV
         value: production
-      - key: NODE_VERSION
-        value: "22"
       - key: LOG_LEVEL
         value: info
       - key: SCHEDULER_ENABLED

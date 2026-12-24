@@ -1,0 +1,10 @@
+[project]
+name = "paysplit-api"
+version = "1.0.0"
+description = "PaySplit backend: salary collection, rule-based split engine, double-entry ledger, KYC and payouts."
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning", "ignore:Using `httpx`"]

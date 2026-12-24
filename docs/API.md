@@ -146,7 +146,7 @@ curl -s -X POST $BASE/v1/wallets/<walletId>/move-to-salary -H "$AUTH" -H 'Idempo
 
 ## 8. Admin
 
-Admins are created from the CLI (`npm run admin:create`) and sign in separately.
+Admins are created from the CLI (`python -m scripts.create_admin`) and sign in separately.
 
 ```bash
 curl -s -X POST $BASE/v1/admin/auth/login -H 'content-type: application/json' -d '{"email":"ops@example.com","password":"..."}'
