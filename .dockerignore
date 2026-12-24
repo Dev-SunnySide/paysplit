@@ -1,9 +1,12 @@
-node_modules
-dist
-.data
+.venv
+.tools
+__pycache__
+*.pyc
+.pytest_cache
 .env
 .env.*
 !.env.example
 .git
-test
-coverage
+.github
+tests
+docs
