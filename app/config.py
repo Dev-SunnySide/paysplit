@@ -20,7 +20,16 @@ class Settings(BaseSettings):
     LOG_LEVEL: str = "INFO"
 
     DATABASE_URL: str
+    # Neon (`neon init`) sets DATABASE_URL to its pooled (PgBouncer) host and this to the direct host.
+    # The app keeps its own pool and the migration runner holds a session-level advisory lock, which a
+    # transaction-mode pooler cannot keep, so the direct URL wins when both are present.
+    DATABASE_URL_UNPOOLED: str | None = None
     DB_POOL_MAX: int = 10
+
+    @property
+    def database_url(self) -> str:
+        """The URL every connection uses: the direct (unpooled) one when it is set."""
+        return self.DATABASE_URL_UNPOOLED or self.DATABASE_URL
 
     JWT_SECRET: str = Field(min_length=32)
     DATA_ENCRYPTION_KEY: str

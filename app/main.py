@@ -95,7 +95,7 @@ def create_app(ctx: AppContext, *, migrate: bool = False, scheduler: bool | None
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         if migrate:
-            applied = run_migrations(ctx.settings.DATABASE_URL)
+            applied = run_migrations(ctx.settings.database_url)
             if applied:
                 log.info("migrations applied: %s", ", ".join(applied))
         sched = Scheduler(ctx) if run_scheduler else None
@@ -212,7 +212,7 @@ def build_context(settings: Settings) -> AppContext:
     )
     return AppContext(
         settings=settings,
-        db=Database(settings.DATABASE_URL, settings.DB_POOL_MAX),
+        db=Database(settings.database_url, settings.DB_POOL_MAX),
         payments=payments,
         verification=VerificationRouter(adapters),
         email=email,

@@ -28,8 +28,8 @@ def main() -> int:
         print("Set ADMIN_PASSWORD in the environment.", file=sys.stderr)
         return 1
     settings = load_settings()
-    run_migrations(settings.DATABASE_URL)
-    db = Database(settings.DATABASE_URL, 2)
+    run_migrations(settings.database_url)
+    db = Database(settings.database_url, 2)
     try:
         admin_id, created = upsert_admin(db, email=args.email, password=password, first_name=args.first, last_name=args.last)
     except ValueError as err:
