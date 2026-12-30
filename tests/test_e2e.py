@@ -198,11 +198,15 @@ class TestSalarySplitEndToEnd:
 
     def test_missed_webhook_recovered_and_one_automatic_split_per_cycle(self, env: Env):
         user = STATE["user"]
-        env.clock.advance(timedelta(days=5))
-        # HePaid received a credit but its webhook never reached us.
+        # HePaid received a credit but its webhook never reached us. It was paid now, so it falls in the
+        # same pay cycle (calendar month) as the salary whatever today's date is; a fixed jump of days
+        # would cross into the next month near month end and rightly get its own automatic split.
+        paid_at = env.clock.now()
         env.hepaid.credits[STATE["va"]] = [
-            ProviderPayment("SAL-BONUS-1", "success", "Succeeded", 100_000 * N, 100_000 * N, 0, "NGN", env.clock.now(), {}, None, STATE["va"])
+            ProviderPayment("SAL-BONUS-1", "success", "Succeeded", 100_000 * N, 100_000 * N, 0, "NGN", paid_at, {}, None, STATE["va"])
         ]
+        # The scheduler re-checks an account only once its last reconciliation is over an hour old.
+        env.clock.advance(timedelta(hours=2))
         api = user["api"] = env.login(user["email"])
         jobs = run_scheduler_tick(env.ctx)
         env.ctx.background.drain()
